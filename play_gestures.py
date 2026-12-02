@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
+import json
+import math
 from pathlib import Path
+import time
 
 import cv2
 import torch
@@ -65,6 +69,72 @@ def open_camera(index: int):
     return None, None, None
 
 
+def summarize(values: list[float]) -> dict[str, float | int | None]:
+    """Return useful latency statistics in milliseconds."""
+    if not values:
+        return {"count": 0, "mean_ms": None, "median_ms": None,
+                "p95_ms": None, "min_ms": None, "max_ms": None}
+    ordered = sorted(values)
+    p95_index = min(len(ordered) - 1, max(0, math.ceil(0.95 * len(ordered)) - 1))
+    return {"count": len(values), "mean_ms": sum(values) / len(values),
+            "median_ms": ordered[len(ordered) // 2], "p95_ms": ordered[p95_index],
+            "min_ms": ordered[0], "max_ms": ordered[-1]}
+
+
+def evaluate_test_set(model: nn.Module, classes: list[str], data_dir: Path,
+                      device: torch.device) -> dict:
+    """Evaluate crop classifier accuracy on a labeled ImageFolder test set."""
+    from torch.utils.data import DataLoader
+    from torchvision.datasets import ImageFolder
+
+    started = time.perf_counter()
+    eval_prep = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(),
+        transforms.Normalize([.485, .456, .406], [.229, .224, .225])])
+    dataset = ImageFolder(str(data_dir), transform=eval_prep)
+    if dataset.classes != classes:
+        return {"status": "not_run", "reason": "Test-set class folders do not match model classes",
+                "model_classes": classes, "test_classes": dataset.classes,
+                "samples": len(dataset), "duration_s": time.perf_counter() - started}
+    if not dataset:
+        return {"status": "not_run", "reason": "Test set contains no images", "samples": 0}
+
+    loader = DataLoader(dataset, batch_size=32, shuffle=False, num_workers=0)
+    confusion = torch.zeros((len(classes), len(classes)), dtype=torch.int64)
+    model.eval()
+    correct = total = 0
+    with torch.inference_mode():
+        for images, labels in loader:
+            predictions = model(images.to(device)).argmax(dim=1).cpu()
+            labels = labels.cpu()
+            correct += int((predictions == labels).sum().item())
+            total += int(labels.numel())
+            indices = labels * len(classes) + predictions
+            confusion += torch.bincount(indices, minlength=len(classes) ** 2).reshape(
+                len(classes), len(classes))
+
+    per_class = {}
+    precisions, recalls, f1s = [], [], []
+    for i, class_name in enumerate(classes):
+        tp = int(confusion[i, i].item())
+        support = int(confusion[i].sum().item())
+        predicted = int(confusion[:, i].sum().item())
+        precision = tp / predicted if predicted else 0.0
+        recall = tp / support if support else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+        per_class[class_name] = {"precision": precision, "recall": recall,
+                                 "f1": f1, "support": support}
+        precisions.append(precision)
+        recalls.append(recall)
+        f1s.append(f1)
+    return {"status": "completed", "meaning": "Offline classifier accuracy on labeled hand crops; does not measure live hand detection or handedness accuracy",
+            "accuracy": correct / total if total else None, "correct": correct,
+            "samples": total, "macro_precision": sum(precisions) / len(classes),
+            "macro_recall": sum(recalls) / len(classes), "macro_f1": sum(f1s) / len(classes),
+            "per_class": per_class,
+            "confusion_matrix": {"labels": classes, "rows_true_columns_predicted": confusion.tolist()},
+            "duration_s": time.perf_counter() - started}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=Path("models/hand_side_resnet18.pth"))
@@ -77,6 +147,10 @@ def main() -> None:
                         help="Require this many matching frames before pressing a key")
     parser.add_argument("--preview-only", action="store_true",
                         help="Show key mappings without sending keyboard input")
+    parser.add_argument("--eval-data", type=Path, default=Path("Data/combined_hand_training/test"),
+                        help="Labeled ImageFolder test set used for shutdown accuracy evaluation")
+    parser.add_argument("--report-dir", type=Path, default=Path("reports/controller_sessions"),
+                        help="Directory where a JSON session report is written on exit")
     args = parser.parse_args()
     if args.max_cameras < 1:
         parser.error("--max-cameras must be at least 1")
@@ -110,8 +184,14 @@ def main() -> None:
     camera_index = args.camera
     notice = ""
     notice_frames = 0
+    session_started_at = datetime.now(timezone.utc)
+    session_clock = time.perf_counter()
+    metrics = {"frames": 0, "no_hand_frames": 0, "hand_detection_ms": [],
+               "classifier_inference_ms": [], "frame_loop_ms": [],
+               "predictions": [], "key_events": []}
     try:
         while True:
+            loop_started = time.perf_counter()
             if pending_frame is None:
                 ok, frame = cap.read()
                 if not ok:
@@ -121,7 +201,12 @@ def main() -> None:
             else:
                 frame, pending_frame = pending_frame, None
             source_frame = frame.copy()
+            detect_started = time.perf_counter()
             hands, frame = hand_tracker.detect(frame)
+            metrics["hand_detection_ms"].append((time.perf_counter() - detect_started) * 1000)
+            metrics["frames"] += 1
+            if not hands:
+                metrics["no_hand_frames"] += 1
             detected_keys: set[str] = set()
             if hands:
                 for hand in hands:
@@ -130,13 +215,24 @@ def main() -> None:
                     if crop is None:
                         continue
                     rgb = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)
-                    with torch.no_grad():
+                    inference_started = time.perf_counter()
+                    with torch.inference_mode():
                         probs = model(prep(rgb).unsqueeze(0))[0].softmax(0)
+                    inference_ms = (time.perf_counter() - inference_started) * 1000
+                    metrics["classifier_inference_ms"].append(inference_ms)
                     score, idx = probs.max(0)
                     gesture = classes[idx.item()]
                     hand_x, hand_y = hand["center_norm"]
                     side = hand["detected_handedness"].title()
                     key = mapped_key(gesture, side)
+                    confident = score.item() >= args.confidence_threshold
+                    elapsed_s = time.perf_counter() - session_clock
+                    metrics["predictions"].append({
+                        "elapsed_s": round(elapsed_s, 3), "hand": side.lower(),
+                        "class": gesture, "confidence": round(float(score.item()), 6),
+                        "mapped_key": key or None, "accepted": bool(confident and key),
+                        "inference_ms": round(inference_ms, 3),
+                        "center_norm": [round(float(hand_x), 5), round(float(hand_y), 5)]})
                     label = (f"{side} {gesture} {score.item():.0%} "
                              f"x:{hand_x:.2f} y:{hand_y:.2f}")
                     if score.item() < args.confidence_threshold:
@@ -169,8 +265,12 @@ def main() -> None:
             if key_sender is not None:
                 for key in held_keys - desired_keys:
                     key_sender.keyUp(key)
+                    metrics["key_events"].append({"elapsed_s": round(time.perf_counter() - session_clock, 3),
+                                                  "action": "up", "key": key.upper()})
                 for key in desired_keys - held_keys:
                     key_sender.keyDown(key)
+                    metrics["key_events"].append({"elapsed_s": round(time.perf_counter() - session_clock, 3),
+                                                  "action": "down", "key": key.upper()})
             held_keys = desired_keys
             held_label = ", ".join(key.upper() for key in sorted(held_keys)) or "none"
             input_label = ("Preview only" if key_sender is None else f"Keys held: {held_label}")
@@ -186,6 +286,7 @@ def main() -> None:
                 notice_frames -= 1
             cv2.imshow("Hand gesture game controller (Esc to quit)", frame)
             pressed = cv2.waitKey(1) & 0xFF
+            metrics["frame_loop_ms"].append((time.perf_counter() - loop_started) * 1000)
             if pressed == 27:  # Escape exits; Q is reserved for the right-hand game action.
                 break
             if pressed in (ord("c"), ord("C")):
@@ -222,6 +323,43 @@ def main() -> None:
         cap.release()
         hand_tracker.close()
         cv2.destroyAllWindows()
+        session_ended_at = datetime.now(timezone.utc)
+        session_seconds = time.perf_counter() - session_clock
+        print(f"\nSession ended. Evaluating held-out test data at {args.eval_data}...")
+        try:
+            test_metrics = evaluate_test_set(model, classes, args.eval_data, torch.device("cpu"))
+        except Exception as exc:
+            test_metrics = {"status": "not_run", "reason": f"Evaluation error: {type(exc).__name__}: {exc}"}
+        report = {
+            "schema_version": 1, "session_started_utc": session_started_at.isoformat(),
+            "session_ended_utc": session_ended_at.isoformat(), "duration_s": session_seconds,
+            "model": str(args.model), "classes": classes, "camera_last_used": camera_index,
+            "camera_backend_last_used": backend_name, "preview_only": args.preview_only,
+            "confidence_threshold": args.confidence_threshold, "debounce_frames": args.debounce_frames,
+            "summary": {"frames": metrics["frames"], "no_hand_frames": metrics["no_hand_frames"],
+                        "hand_frame_percent": (100 * (metrics["frames"] - metrics["no_hand_frames"]) /
+                                               metrics["frames"] if metrics["frames"] else 0),
+                        "average_fps": metrics["frames"] / session_seconds if session_seconds else 0,
+                        "hand_detection_latency": summarize(metrics["hand_detection_ms"]),
+                        "classifier_inference_latency": summarize(metrics["classifier_inference_ms"]),
+                        "frame_loop_latency": summarize(metrics["frame_loop_ms"]),
+                        "key_down_events": sum(e["action"] == "down" for e in metrics["key_events"]),
+                        "key_up_events": sum(e["action"] == "up" for e in metrics["key_events"])},
+            "test_set_evaluation": test_metrics,
+            "predictions": metrics["predictions"], "key_events": metrics["key_events"]}
+        try:
+            args.report_dir.mkdir(parents=True, exist_ok=True)
+            stamp = session_started_at.strftime("%Y%m%dT%H%M%S%fZ")
+            report_path = args.report_dir / f"controller_session_{stamp}.json"
+            report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+            print(f"Session report saved to: {report_path}")
+            if test_metrics.get("status") == "completed":
+                print(f"Held-out crop accuracy: {test_metrics['accuracy']:.1%} "
+                      f"({test_metrics['correct']}/{test_metrics['samples']})")
+            else:
+                print(f"Held-out accuracy unavailable: {test_metrics.get('reason', 'unknown reason')}")
+        except OSError as exc:
+            print(f"Could not save session report: {exc}")
 
 
 if __name__ == "__main__":

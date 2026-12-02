@@ -1,0 +1,3512 @@
+{
+  "schema_version": 1,
+  "session_started_utc": "2026-12-01T23:52:06.879695+00:00",
+  "session_ended_utc": "2026-12-01T23:54:37.139445+00:00",
+  "duration_s": 150.25923089997377,
+  "model": "models\\hand_controller_mediapipe.pth",
+  "classes": [
+    "left_fist",
+    "left_one_finger",
+    "left_open_palm",
+    "left_thumbs_up",
+    "left_two_fingers",
+    "right_fist",
+    "right_one_finger",
+    "right_open_palm",
+    "right_thumbs_up",
+    "right_two_fingers"
+  ],
+  "camera_last_used": 2,
+  "camera_backend_last_used": "DirectShow",
+  "preview_only": false,
+  "confidence_threshold": 0.5,
+  "debounce_frames": 3,
+  "summary": {
+    "frames": 1512,
+    "no_hand_frames": 1368,
+    "hand_frame_percent": 9.523809523809524,
+    "average_fps": 10.062609737477793,
+    "hand_detection_latency": {
+      "count": 1512,
+      "mean_ms": 56.059766533767935,
+      "median_ms": 51.51859996840358,
+      "p95_ms": 84.19420011341572,
+      "min_ms": 38.70849998202175,
+      "max_ms": 837.6135999569669
+    },
+    "classifier_inference_latency": {
+      "count": 236,
+      "mean_ms": 151.6377419520414,
+      "median_ms": 149.07889999449253,
+      "p95_ms": 172.70360002294183,
+      "min_ms": 128.5902000963688,
+      "max_ms": 466.5173999965191
+    },
+    "frame_loop_latency": {
+      "count": 1512,
+      "mean_ms": 94.79478597868894,
+      "median_ms": 65.51190000027418,
+      "p95_ms": 364.2470999620855,
+      "min_ms": 44.21140009071678,
+      "max_ms": 2695.578300044872
+    },
+    "key_down_events": 17,
+    "key_up_events": 17
+  },
+  "test_set_evaluation": {
+    "status": "completed",
+    "meaning": "Offline classifier accuracy on labeled hand crops; does not measure live hand detection or handedness accuracy",
+    "accuracy": 0.5183098591549296,
+    "correct": 184,
+    "samples": 355,
+    "macro_precision": 0.5114087944575749,
+    "macro_recall": 0.5224958692575037,
+    "macro_f1": 0.5057775366126422,
+    "per_class": {
+      "left_fist": {
+        "precision": 0.42424242424242425,
+        "recall": 0.4,
+        "f1": 0.411764705882353,
+        "support": 35
+      },
+      "left_one_finger": {
+        "precision": 0.36585365853658536,
+        "recall": 0.4166666666666667,
+        "f1": 0.38961038961038963,
+        "support": 36
+      },
+      "left_open_palm": {
+        "precision": 0.6097560975609756,
+        "recall": 0.49019607843137253,
+        "f1": 0.5434782608695652,
+        "support": 51
+      },
+      "left_thumbs_up": {
+        "precision": 0.8611111111111112,
+        "recall": 0.7560975609756098,
+        "f1": 0.8051948051948052,
+        "support": 41
+      },
+      "left_two_fingers": {
+        "precision": 0.5384615384615384,
+        "recall": 0.35,
+        "f1": 0.4242424242424242,
+        "support": 40
+      },
+      "right_fist": {
+        "precision": 0.3888888888888889,
+        "recall": 0.7777777777777778,
+        "f1": 0.5185185185185185,
+        "support": 18
+      },
+      "right_one_finger": {
+        "precision": 0.5,
+        "recall": 0.39285714285714285,
+        "f1": 0.44,
+        "support": 28
+      },
+      "right_open_palm": {
+        "precision": 0.6153846153846154,
+        "recall": 0.7441860465116279,
+        "f1": 0.6736842105263158,
+        "support": 43
+      },
+      "right_thumbs_up": {
+        "precision": 0.6285714285714286,
+        "recall": 0.7096774193548387,
+        "f1": 0.6666666666666666,
+        "support": 31
+      },
+      "right_two_fingers": {
+        "precision": 0.18181818181818182,
+        "recall": 0.1875,
+        "f1": 0.1846153846153846,
+        "support": 32
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "left_fist",
+        "left_one_finger",
+        "left_open_palm",
+        "left_thumbs_up",
+        "left_two_fingers",
+        "right_fist",
+        "right_one_finger",
+        "right_open_palm",
+        "right_thumbs_up",
+        "right_two_fingers"
+      ],
+      "rows_true_columns_predicted": [
+        [
+          14,
+          5,
+          0,
+          1,
+          0,
+          14,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          15,
+          0,
+          1,
+          2,
+          6,
+          4,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          25,
+          0,
+          1,
+          0,
+          2,
+          13,
+          0,
+          7
+        ],
+        [
+          2,
+          0,
+          1,
+          31,
+          1,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          1,
+          14,
+          0,
+          3,
+          2,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          9,
+          0,
+          0,
+          1,
+          1,
+          11,
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          32,
+          0,
+          1
+        ],
+        [
+          6,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          5,
+          5,
+          1,
+          7,
+          0,
+          1,
+          4,
+          3,
+          6
+        ]
+      ]
+    },
+    "duration_s": 45.215642300085165,
+    "evaluated_utc": "2026-12-02T00:00:38.172515+00:00",
+    "checkpoint_path": "models\\hand_controller_mediapipe.pth",
+    "checkpoint_modified_utc": "2026-11-16T02:46:35.222626+00:00",
+    "note": "Recomputed after the controller shutdown evaluation had a PIL transform error. Accuracy belongs to the checkpoint file currently saved at checkpoint_path; it cannot be attributed to a 50-epoch run based on available files."
+  },
+  "predictions": [
+    {
+      "elapsed_s": 12.091,
+      "hand": "left",
+      "class": "left_open_palm",
+      "confidence": 0.63552,
+      "mapped_key": "SPACE",
+      "accepted": true,
+      "inference_ms": 466.517,
+      "center_norm": [
+        0.88203,
+        0.42708
+      ]
+    },
+    {
+      "elapsed_s": 12.342,
+      "hand": "left",
+      "class": "left_open_palm",
+      "confidence": 0.534078,
+      "mapped_key": "SPACE",
+      "accepted": true,
+      "inference_ms": 149.451,
+      "center_norm": [
+        0.87969,
+        0.42917
+      ]
+    },
+    {
+      "elapsed_s": 12.631,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.768132,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 161.914,
+      "center_norm": [
+        0.87109,
+        0.43229
+      ]
+    },
+    {
+      "elapsed_s": 12.787,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.917857,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 153.783,
+      "center_norm": [
+        0.18359,
+        0.42188
+      ]
+    },
+    {
+      "elapsed_s": 13.017,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.872944,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 149.378,
+      "center_norm": [
+        0.85,
+        0.44062
+      ]
+    },
+    {
+      "elapsed_s": 13.179,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.987554,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 159.496,
+      "center_norm": [
+        0.24609,
+        0.43438
+      ]
+    },
+    {
+      "elapsed_s": 13.421,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.820368,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 165.227,
+      "center_norm": [
+        0.84844,
+        0.44375
+      ]
+    },
+    {
+      "elapsed_s": 13.568,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.77151,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 145.32,
+      "center_norm": [
+        0.25,
+        0.4375
+      ]
+    },
+    {
+      "elapsed_s": 13.787,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.67747,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 137.727,
+      "center_norm": [
+        0.85,
+        0.44271
+      ]
+    },
+    {
+      "elapsed_s": 13.935,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.926054,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 145.45,
+      "center_norm": [
+        0.25156,
+        0.4375
+      ]
+    },
+    {
+      "elapsed_s": 14.145,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.669307,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 131.629,
+      "center_norm": [
+        0.85234,
+        0.44375
+      ]
+    },
+    {
+      "elapsed_s": 14.284,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.958783,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 136.108,
+      "center_norm": [
+        0.24375,
+        0.43333
+      ]
+    },
+    {
+      "elapsed_s": 14.502,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.963481,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 141.283,
+      "center_norm": [
+        0.83906,
+        0.44167
+      ]
+    },
+    {
+      "elapsed_s": 14.638,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.903813,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 132.885,
+      "center_norm": [
+        0.24141,
+        0.39896
+      ]
+    },
+    {
+      "elapsed_s": 14.857,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.434538,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 138.626,
+      "center_norm": [
+        0.83437,
+        0.43229
+      ]
+    },
+    {
+      "elapsed_s": 15.006,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.940081,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 146.249,
+      "center_norm": [
+        0.24375,
+        0.40625
+      ]
+    },
+    {
+      "elapsed_s": 15.224,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.339054,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 139.447,
+      "center_norm": [
+        0.82266,
+        0.43438
+      ]
+    },
+    {
+      "elapsed_s": 15.367,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.869937,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 140.44,
+      "center_norm": [
+        0.24609,
+        0.4125
+      ]
+    },
+    {
+      "elapsed_s": 15.592,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.57943,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 147.414,
+      "center_norm": [
+        0.82188,
+        0.43438
+      ]
+    },
+    {
+      "elapsed_s": 15.739,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.882971,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 145.378,
+      "center_norm": [
+        0.25078,
+        0.41146
+      ]
+    },
+    {
+      "elapsed_s": 15.971,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.601936,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 148.726,
+      "center_norm": [
+        0.82109,
+        0.4375
+      ]
+    },
+    {
+      "elapsed_s": 16.128,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.843511,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 153.91,
+      "center_norm": [
+        0.25078,
+        0.41563
+      ]
+    },
+    {
+      "elapsed_s": 16.348,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.640904,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 143.055,
+      "center_norm": [
+        0.81953,
+        0.43646
+      ]
+    },
+    {
+      "elapsed_s": 16.495,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.86471,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 144.741,
+      "center_norm": [
+        0.25391,
+        0.41979
+      ]
+    },
+    {
+      "elapsed_s": 16.719,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.540486,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 145.61,
+      "center_norm": [
+        0.82188,
+        0.43958
+      ]
+    },
+    {
+      "elapsed_s": 16.864,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.848193,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 143.196,
+      "center_norm": [
+        0.25781,
+        0.41771
+      ]
+    },
+    {
+      "elapsed_s": 17.086,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.868157,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 140.438,
+      "center_norm": [
+        0.82734,
+        0.44271
+      ]
+    },
+    {
+      "elapsed_s": 17.227,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.877382,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 138.042,
+      "center_norm": [
+        0.26484,
+        0.42812
+      ]
+    },
+    {
+      "elapsed_s": 17.476,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.829515,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 170.779,
+      "center_norm": [
+        0.82344,
+        0.43854
+      ]
+    },
+    {
+      "elapsed_s": 17.65,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.868443,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 170.942,
+      "center_norm": [
+        0.26719,
+        0.42812
+      ]
+    },
+    {
+      "elapsed_s": 17.89,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.868901,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 161.728,
+      "center_norm": [
+        0.825,
+        0.44062
+      ]
+    },
+    {
+      "elapsed_s": 18.059,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.884239,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 166.922,
+      "center_norm": [
+        0.26797,
+        0.42708
+      ]
+    },
+    {
+      "elapsed_s": 18.302,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.82419,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 163.137,
+      "center_norm": [
+        0.82656,
+        0.44167
+      ]
+    },
+    {
+      "elapsed_s": 18.467,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.948614,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 162.362,
+      "center_norm": [
+        0.26797,
+        0.42812
+      ]
+    },
+    {
+      "elapsed_s": 18.699,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.908397,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 156.073,
+      "center_norm": [
+        0.83203,
+        0.44062
+      ]
+    },
+    {
+      "elapsed_s": 18.844,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.572704,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 142.166,
+      "center_norm": [
+        0.25547,
+        0.425
+      ]
+    },
+    {
+      "elapsed_s": 19.061,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.804601,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 139.858,
+      "center_norm": [
+        0.83672,
+        0.43854
+      ]
+    },
+    {
+      "elapsed_s": 19.206,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.875596,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 143.116,
+      "center_norm": [
+        0.2375,
+        0.4375
+      ]
+    },
+    {
+      "elapsed_s": 19.441,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.932229,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 154.169,
+      "center_norm": [
+        0.84531,
+        0.44688
+      ]
+    },
+    {
+      "elapsed_s": 19.583,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.970073,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 139.71,
+      "center_norm": [
+        0.2375,
+        0.44896
+      ]
+    },
+    {
+      "elapsed_s": 19.799,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.907313,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 139.456,
+      "center_norm": [
+        0.85313,
+        0.425
+      ]
+    },
+    {
+      "elapsed_s": 19.949,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.921782,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 147.567,
+      "center_norm": [
+        0.25391,
+        0.48021
+      ]
+    },
+    {
+      "elapsed_s": 20.176,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.61493,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 150.116,
+      "center_norm": [
+        0.85781,
+        0.4375
+      ]
+    },
+    {
+      "elapsed_s": 20.34,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.977216,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 161.284,
+      "center_norm": [
+        0.26797,
+        0.50104
+      ]
+    },
+    {
+      "elapsed_s": 20.606,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.537143,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 186.47,
+      "center_norm": [
+        0.85625,
+        0.44688
+      ]
+    },
+    {
+      "elapsed_s": 20.791,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.905224,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 182.15,
+      "center_norm": [
+        0.27969,
+        0.50729
+      ]
+    },
+    {
+      "elapsed_s": 21.039,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.626923,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 169.145,
+      "center_norm": [
+        0.86094,
+        0.45417
+      ]
+    },
+    {
+      "elapsed_s": 21.212,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.884106,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 171.018,
+      "center_norm": [
+        0.28047,
+        0.51354
+      ]
+    },
+    {
+      "elapsed_s": 21.46,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.770691,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 169.663,
+      "center_norm": [
+        0.86797,
+        0.46979
+      ]
+    },
+    {
+      "elapsed_s": 21.627,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.820423,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 164.105,
+      "center_norm": [
+        0.28125,
+        0.51354
+      ]
+    },
+    {
+      "elapsed_s": 21.864,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.885956,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 155.231,
+      "center_norm": [
+        0.87344,
+        0.47396
+      ]
+    },
+    {
+      "elapsed_s": 22.016,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.859784,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 149.615,
+      "center_norm": [
+        0.28125,
+        0.51979
+      ]
+    },
+    {
+      "elapsed_s": 22.245,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.935845,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 150.703,
+      "center_norm": [
+        0.87187,
+        0.47708
+      ]
+    },
+    {
+      "elapsed_s": 22.415,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.788773,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 167.62,
+      "center_norm": [
+        0.27891,
+        0.52187
+      ]
+    },
+    {
+      "elapsed_s": 22.638,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.933665,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 142.641,
+      "center_norm": [
+        0.87344,
+        0.47813
+      ]
+    },
+    {
+      "elapsed_s": 22.785,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.803603,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 144.096,
+      "center_norm": [
+        0.28125,
+        0.51979
+      ]
+    },
+    {
+      "elapsed_s": 23.004,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.929875,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 140.46,
+      "center_norm": [
+        0.87344,
+        0.47917
+      ]
+    },
+    {
+      "elapsed_s": 23.168,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.686183,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 161.237,
+      "center_norm": [
+        0.28359,
+        0.52604
+      ]
+    },
+    {
+      "elapsed_s": 23.409,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.903468,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 155.544,
+      "center_norm": [
+        0.87578,
+        0.48333
+      ]
+    },
+    {
+      "elapsed_s": 23.558,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.773389,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 147.063,
+      "center_norm": [
+        0.29219,
+        0.50625
+      ]
+    },
+    {
+      "elapsed_s": 23.778,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.953696,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 139.991,
+      "center_norm": [
+        0.83281,
+        0.57708
+      ]
+    },
+    {
+      "elapsed_s": 24.012,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.574736,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 142.17,
+      "center_norm": [
+        0.79844,
+        0.61979
+      ]
+    },
+    {
+      "elapsed_s": 24.248,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.584729,
+      "mapped_key": "S",
+      "accepted": true,
+      "inference_ms": 136.737,
+      "center_norm": [
+        0.76953,
+        0.66146
+      ]
+    },
+    {
+      "elapsed_s": 24.48,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.411493,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 139.023,
+      "center_norm": [
+        0.74844,
+        0.66458
+      ]
+    },
+    {
+      "elapsed_s": 24.724,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.431724,
+      "mapped_key": "S",
+      "accepted": false,
+      "inference_ms": 154.418,
+      "center_norm": [
+        0.74844,
+        0.66979
+      ]
+    },
+    {
+      "elapsed_s": 24.953,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.540083,
+      "mapped_key": "S",
+      "accepted": true,
+      "inference_ms": 139.616,
+      "center_norm": [
+        0.74375,
+        0.66771
+      ]
+    },
+    {
+      "elapsed_s": 25.188,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.438674,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 141.586,
+      "center_norm": [
+        0.74219,
+        0.68021
+      ]
+    },
+    {
+      "elapsed_s": 25.425,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.573019,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 145.552,
+      "center_norm": [
+        0.74609,
+        0.67604
+      ]
+    },
+    {
+      "elapsed_s": 62.591,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.902278,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 166.296,
+      "center_norm": [
+        0.33047,
+        0.49896
+      ]
+    },
+    {
+      "elapsed_s": 62.828,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.820357,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 145.087,
+      "center_norm": [
+        0.32656,
+        0.50938
+      ]
+    },
+    {
+      "elapsed_s": 63.067,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.81951,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 150.844,
+      "center_norm": [
+        0.26172,
+        0.58646
+      ]
+    },
+    {
+      "elapsed_s": 63.313,
+      "hand": "left",
+      "class": "right_fist",
+      "confidence": 0.557267,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 156.811,
+      "center_norm": [
+        0.23047,
+        0.62604
+      ]
+    },
+    {
+      "elapsed_s": 66.964,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.901446,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 161.191,
+      "center_norm": [
+        0.27031,
+        0.66354
+      ]
+    },
+    {
+      "elapsed_s": 67.225,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.953479,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 168.951,
+      "center_norm": [
+        0.33359,
+        0.60417
+      ]
+    },
+    {
+      "elapsed_s": 67.512,
+      "hand": "right",
+      "class": "left_thumbs_up",
+      "confidence": 0.856107,
+      "mapped_key": "A",
+      "accepted": true,
+      "inference_ms": 164.696,
+      "center_norm": [
+        0.43125,
+        0.61146
+      ]
+    },
+    {
+      "elapsed_s": 67.678,
+      "hand": "left",
+      "class": "left_thumbs_up",
+      "confidence": 0.895946,
+      "mapped_key": "A",
+      "accepted": true,
+      "inference_ms": 163.762,
+      "center_norm": [
+        0.66719,
+        0.45417
+      ]
+    },
+    {
+      "elapsed_s": 67.937,
+      "hand": "right",
+      "class": "left_thumbs_up",
+      "confidence": 0.376956,
+      "mapped_key": "A",
+      "accepted": false,
+      "inference_ms": 180.421,
+      "center_norm": [
+        0.48594,
+        0.59792
+      ]
+    },
+    {
+      "elapsed_s": 68.179,
+      "hand": "right",
+      "class": "left_thumbs_up",
+      "confidence": 0.475585,
+      "mapped_key": "A",
+      "accepted": false,
+      "inference_ms": 150.68,
+      "center_norm": [
+        0.49922,
+        0.58854
+      ]
+    },
+    {
+      "elapsed_s": 68.418,
+      "hand": "right",
+      "class": "left_thumbs_up",
+      "confidence": 0.241604,
+      "mapped_key": "A",
+      "accepted": false,
+      "inference_ms": 148.931,
+      "center_norm": [
+        0.49766,
+        0.66979
+      ]
+    },
+    {
+      "elapsed_s": 68.652,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.232614,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 143.546,
+      "center_norm": [
+        0.51016,
+        0.71771
+      ]
+    },
+    {
+      "elapsed_s": 68.883,
+      "hand": "right",
+      "class": "left_two_fingers",
+      "confidence": 0.234482,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 141.781,
+      "center_norm": [
+        0.50078,
+        0.68646
+      ]
+    },
+    {
+      "elapsed_s": 70.818,
+      "hand": "left",
+      "class": "right_fist",
+      "confidence": 0.755903,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 158.458,
+      "center_norm": [
+        0.28516,
+        0.07187
+      ]
+    },
+    {
+      "elapsed_s": 71.282,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.478088,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 169.981,
+      "center_norm": [
+        0.42969,
+        0.48021
+      ]
+    },
+    {
+      "elapsed_s": 71.54,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.604619,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 158.181,
+      "center_norm": [
+        0.42578,
+        0.50729
+      ]
+    },
+    {
+      "elapsed_s": 71.799,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.48942,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 163.246,
+      "center_norm": [
+        0.38594,
+        0.50313
+      ]
+    },
+    {
+      "elapsed_s": 72.052,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.902863,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 157.499,
+      "center_norm": [
+        0.38359,
+        0.55208
+      ]
+    },
+    {
+      "elapsed_s": 72.319,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.48001,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 165.219,
+      "center_norm": [
+        0.41016,
+        0.62083
+      ]
+    },
+    {
+      "elapsed_s": 72.595,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.493294,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 174.662,
+      "center_norm": [
+        0.42969,
+        0.65208
+      ]
+    },
+    {
+      "elapsed_s": 72.871,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.730323,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 174.922,
+      "center_norm": [
+        0.44688,
+        0.67396
+      ]
+    },
+    {
+      "elapsed_s": 73.131,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.625058,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 158.175,
+      "center_norm": [
+        0.44453,
+        0.69583
+      ]
+    },
+    {
+      "elapsed_s": 73.4,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.746763,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 174.337,
+      "center_norm": [
+        0.43906,
+        0.70937
+      ]
+    },
+    {
+      "elapsed_s": 73.64,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.481902,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 148.315,
+      "center_norm": [
+        0.43984,
+        0.71875
+      ]
+    },
+    {
+      "elapsed_s": 73.894,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.475944,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 154.686,
+      "center_norm": [
+        0.43672,
+        0.72083
+      ]
+    },
+    {
+      "elapsed_s": 74.142,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.647041,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 154.252,
+      "center_norm": [
+        0.43672,
+        0.78229
+      ]
+    },
+    {
+      "elapsed_s": 74.41,
+      "hand": "right",
+      "class": "left_two_fingers",
+      "confidence": 0.398835,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 175.169,
+      "center_norm": [
+        0.41875,
+        0.84479
+      ]
+    },
+    {
+      "elapsed_s": 74.669,
+      "hand": "right",
+      "class": "left_two_fingers",
+      "confidence": 0.886206,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 168.309,
+      "center_norm": [
+        0.39766,
+        0.825
+      ]
+    },
+    {
+      "elapsed_s": 120.256,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.621496,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 157.113,
+      "center_norm": [
+        0.77891,
+        0.30729
+      ]
+    },
+    {
+      "elapsed_s": 120.518,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.297498,
+      "mapped_key": "W",
+      "accepted": false,
+      "inference_ms": 163.274,
+      "center_norm": [
+        0.72344,
+        0.39062
+      ]
+    },
+    {
+      "elapsed_s": 120.751,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.415731,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 141.029,
+      "center_norm": [
+        0.68203,
+        0.42188
+      ]
+    },
+    {
+      "elapsed_s": 121.017,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.796685,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 142.873,
+      "center_norm": [
+        0.75078,
+        0.68542
+      ]
+    },
+    {
+      "elapsed_s": 121.289,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.388367,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 149.401,
+      "center_norm": [
+        0.65781,
+        0.65521
+      ]
+    },
+    {
+      "elapsed_s": 121.59,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.909056,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 177.002,
+      "center_norm": [
+        0.32891,
+        0.46458
+      ]
+    },
+    {
+      "elapsed_s": 121.836,
+      "hand": "left",
+      "class": "right_one_finger",
+      "confidence": 0.763679,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 157.67,
+      "center_norm": [
+        0.33359,
+        0.46667
+      ]
+    },
+    {
+      "elapsed_s": 122.116,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.31138,
+      "mapped_key": "B",
+      "accepted": false,
+      "inference_ms": 153.683,
+      "center_norm": [
+        0.35703,
+        0.47917
+      ]
+    },
+    {
+      "elapsed_s": 122.286,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.365694,
+      "mapped_key": "S",
+      "accepted": false,
+      "inference_ms": 168.528,
+      "center_norm": [
+        0.61797,
+        0.48021
+      ]
+    },
+    {
+      "elapsed_s": 122.532,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.87795,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 160.081,
+      "center_norm": [
+        0.31562,
+        0.5125
+      ]
+    },
+    {
+      "elapsed_s": 122.827,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.453612,
+      "mapped_key": "B",
+      "accepted": false,
+      "inference_ms": 172.704,
+      "center_norm": [
+        0.36484,
+        0.52292
+      ]
+    },
+    {
+      "elapsed_s": 122.98,
+      "hand": "left",
+      "class": "left_open_palm",
+      "confidence": 0.418124,
+      "mapped_key": "SPACE",
+      "accepted": false,
+      "inference_ms": 151.407,
+      "center_norm": [
+        0.64766,
+        0.51875
+      ]
+    },
+    {
+      "elapsed_s": 123.21,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.398908,
+      "mapped_key": "B",
+      "accepted": false,
+      "inference_ms": 148.028,
+      "center_norm": [
+        0.37734,
+        0.52396
+      ]
+    },
+    {
+      "elapsed_s": 123.366,
+      "hand": "left",
+      "class": "left_open_palm",
+      "confidence": 0.426517,
+      "mapped_key": "SPACE",
+      "accepted": false,
+      "inference_ms": 154.664,
+      "center_norm": [
+        0.63047,
+        0.51354
+      ]
+    },
+    {
+      "elapsed_s": 123.719,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.981258,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 150.368,
+      "center_norm": [
+        0.71406,
+        0.49062
+      ]
+    },
+    {
+      "elapsed_s": 123.875,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.99587,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 153.785,
+      "center_norm": [
+        0.29453,
+        0.53542
+      ]
+    },
+    {
+      "elapsed_s": 124.099,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.958499,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 146.202,
+      "center_norm": [
+        0.70625,
+        0.48646
+      ]
+    },
+    {
+      "elapsed_s": 124.25,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.996758,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 149.369,
+      "center_norm": [
+        0.29297,
+        0.53021
+      ]
+    },
+    {
+      "elapsed_s": 124.485,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.975384,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 150.861,
+      "center_norm": [
+        0.69375,
+        0.48854
+      ]
+    },
+    {
+      "elapsed_s": 124.64,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.998414,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 153.498,
+      "center_norm": [
+        0.27891,
+        0.53854
+      ]
+    },
+    {
+      "elapsed_s": 124.881,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.981461,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 162.957,
+      "center_norm": [
+        0.6875,
+        0.48229
+      ]
+    },
+    {
+      "elapsed_s": 125.031,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.997734,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 147.341,
+      "center_norm": [
+        0.27813,
+        0.54167
+      ]
+    },
+    {
+      "elapsed_s": 125.254,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.548086,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 148.982,
+      "center_norm": [
+        0.70391,
+        0.50104
+      ]
+    },
+    {
+      "elapsed_s": 125.406,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.226983,
+      "mapped_key": "Q",
+      "accepted": false,
+      "inference_ms": 149.509,
+      "center_norm": [
+        0.28828,
+        0.54688
+      ]
+    },
+    {
+      "elapsed_s": 125.637,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.790067,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 150.748,
+      "center_norm": [
+        0.71641,
+        0.44479
+      ]
+    },
+    {
+      "elapsed_s": 125.791,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.938615,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 151.879,
+      "center_norm": [
+        0.28594,
+        0.50313
+      ]
+    },
+    {
+      "elapsed_s": 126.015,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.830236,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 144.144,
+      "center_norm": [
+        0.72266,
+        0.44583
+      ]
+    },
+    {
+      "elapsed_s": 126.155,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.967924,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 137.887,
+      "center_norm": [
+        0.27031,
+        0.49375
+      ]
+    },
+    {
+      "elapsed_s": 126.38,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.552475,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 144.479,
+      "center_norm": [
+        0.70469,
+        0.475
+      ]
+    },
+    {
+      "elapsed_s": 126.528,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.998617,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 145.349,
+      "center_norm": [
+        0.29453,
+        0.50833
+      ]
+    },
+    {
+      "elapsed_s": 126.751,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.716524,
+      "mapped_key": "S",
+      "accepted": true,
+      "inference_ms": 146.144,
+      "center_norm": [
+        0.71953,
+        0.55208
+      ]
+    },
+    {
+      "elapsed_s": 126.908,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.997867,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 155.093,
+      "center_norm": [
+        0.26797,
+        0.59688
+      ]
+    },
+    {
+      "elapsed_s": 127.142,
+      "hand": "left",
+      "class": "left_fist",
+      "confidence": 0.949247,
+      "mapped_key": "S",
+      "accepted": true,
+      "inference_ms": 150.086,
+      "center_norm": [
+        0.71016,
+        0.57396
+      ]
+    },
+    {
+      "elapsed_s": 127.293,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.997465,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 148.817,
+      "center_norm": [
+        0.26641,
+        0.60938
+      ]
+    },
+    {
+      "elapsed_s": 127.512,
+      "hand": "left",
+      "class": "left_thumbs_up",
+      "confidence": 0.651606,
+      "mapped_key": "A",
+      "accepted": true,
+      "inference_ms": 141.447,
+      "center_norm": [
+        0.72266,
+        0.51458
+      ]
+    },
+    {
+      "elapsed_s": 127.657,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.98361,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 142.976,
+      "center_norm": [
+        0.24766,
+        0.54479
+      ]
+    },
+    {
+      "elapsed_s": 127.875,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.433717,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 139.132,
+      "center_norm": [
+        0.70391,
+        0.47604
+      ]
+    },
+    {
+      "elapsed_s": 128.02,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.995949,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 143.242,
+      "center_norm": [
+        0.26484,
+        0.49896
+      ]
+    },
+    {
+      "elapsed_s": 128.25,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.622113,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 152.477,
+      "center_norm": [
+        0.68828,
+        0.46875
+      ]
+    },
+    {
+      "elapsed_s": 128.391,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.992961,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 138.48,
+      "center_norm": [
+        0.27109,
+        0.49583
+      ]
+    },
+    {
+      "elapsed_s": 128.618,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.365033,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 148.38,
+      "center_norm": [
+        0.68594,
+        0.46667
+      ]
+    },
+    {
+      "elapsed_s": 128.777,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.994803,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 156.579,
+      "center_norm": [
+        0.27031,
+        0.49479
+      ]
+    },
+    {
+      "elapsed_s": 128.996,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.362758,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 139.588,
+      "center_norm": [
+        0.69141,
+        0.46563
+      ]
+    },
+    {
+      "elapsed_s": 129.134,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.977008,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 136.447,
+      "center_norm": [
+        0.27578,
+        0.50417
+      ]
+    },
+    {
+      "elapsed_s": 129.35,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.359686,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 139.634,
+      "center_norm": [
+        0.68516,
+        0.43333
+      ]
+    },
+    {
+      "elapsed_s": 129.614,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.508382,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 138.641,
+      "center_norm": [
+        0.68281,
+        0.39271
+      ]
+    },
+    {
+      "elapsed_s": 129.761,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.912144,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 145.055,
+      "center_norm": [
+        0.30547,
+        0.68333
+      ]
+    },
+    {
+      "elapsed_s": 129.98,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.566155,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 135.869,
+      "center_norm": [
+        0.67891,
+        0.38021
+      ]
+    },
+    {
+      "elapsed_s": 130.118,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.988646,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 136.223,
+      "center_norm": [
+        0.30547,
+        0.68333
+      ]
+    },
+    {
+      "elapsed_s": 130.333,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.518446,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 135.408,
+      "center_norm": [
+        0.67969,
+        0.37292
+      ]
+    },
+    {
+      "elapsed_s": 130.47,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.819844,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 134.64,
+      "center_norm": [
+        0.31172,
+        0.66875
+      ]
+    },
+    {
+      "elapsed_s": 130.696,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.669799,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 147.018,
+      "center_norm": [
+        0.68047,
+        0.37812
+      ]
+    },
+    {
+      "elapsed_s": 130.841,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.907892,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 142.748,
+      "center_norm": [
+        0.31562,
+        0.65833
+      ]
+    },
+    {
+      "elapsed_s": 131.064,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.413773,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 143.98,
+      "center_norm": [
+        0.67891,
+        0.37708
+      ]
+    },
+    {
+      "elapsed_s": 131.207,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.958669,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 141.987,
+      "center_norm": [
+        0.31484,
+        0.65104
+      ]
+    },
+    {
+      "elapsed_s": 131.435,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.455824,
+      "mapped_key": "W",
+      "accepted": false,
+      "inference_ms": 146.182,
+      "center_norm": [
+        0.67188,
+        0.38333
+      ]
+    },
+    {
+      "elapsed_s": 131.585,
+      "hand": "right",
+      "class": "right_thumbs_up",
+      "confidence": 0.803778,
+      "mapped_key": "Q",
+      "accepted": true,
+      "inference_ms": 147.884,
+      "center_norm": [
+        0.31016,
+        0.61875
+      ]
+    },
+    {
+      "elapsed_s": 131.81,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.930867,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 147.282,
+      "center_norm": [
+        0.62813,
+        0.37812
+      ]
+    },
+    {
+      "elapsed_s": 132.085,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.952826,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 139.03,
+      "center_norm": [
+        0.61562,
+        0.37396
+      ]
+    },
+    {
+      "elapsed_s": 132.234,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.998463,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 147.342,
+      "center_norm": [
+        0.32656,
+        0.47187
+      ]
+    },
+    {
+      "elapsed_s": 132.452,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.950333,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 137.727,
+      "center_norm": [
+        0.61875,
+        0.37708
+      ]
+    },
+    {
+      "elapsed_s": 132.603,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.99926,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 149.38,
+      "center_norm": [
+        0.32812,
+        0.46771
+      ]
+    },
+    {
+      "elapsed_s": 132.833,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.922808,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 153.04,
+      "center_norm": [
+        0.62578,
+        0.375
+      ]
+    },
+    {
+      "elapsed_s": 132.973,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.998913,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 138.345,
+      "center_norm": [
+        0.33281,
+        0.46146
+      ]
+    },
+    {
+      "elapsed_s": 133.192,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.596453,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 137.959,
+      "center_norm": [
+        0.63281,
+        0.38333
+      ]
+    },
+    {
+      "elapsed_s": 133.33,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.992036,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 136.356,
+      "center_norm": [
+        0.31875,
+        0.45937
+      ]
+    },
+    {
+      "elapsed_s": 133.54,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.976786,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 134.927,
+      "center_norm": [
+        0.64141,
+        0.42917
+      ]
+    },
+    {
+      "elapsed_s": 133.682,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.742004,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 139.623,
+      "center_norm": [
+        0.31719,
+        0.47813
+      ]
+    },
+    {
+      "elapsed_s": 133.908,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.942512,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 143.788,
+      "center_norm": [
+        0.64531,
+        0.41563
+      ]
+    },
+    {
+      "elapsed_s": 134.044,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.724672,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 134.261,
+      "center_norm": [
+        0.31172,
+        0.47604
+      ]
+    },
+    {
+      "elapsed_s": 134.274,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.56181,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 149.891,
+      "center_norm": [
+        0.6875,
+        0.37917
+      ]
+    },
+    {
+      "elapsed_s": 134.432,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.997632,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 155.668,
+      "center_norm": [
+        0.27344,
+        0.45729
+      ]
+    },
+    {
+      "elapsed_s": 134.656,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.643559,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 144.124,
+      "center_norm": [
+        0.7,
+        0.3875
+      ]
+    },
+    {
+      "elapsed_s": 134.797,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.997098,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 139.23,
+      "center_norm": [
+        0.25781,
+        0.45417
+      ]
+    },
+    {
+      "elapsed_s": 135.019,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.932119,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 140.968,
+      "center_norm": [
+        0.73594,
+        0.43125
+      ]
+    },
+    {
+      "elapsed_s": 135.162,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.976716,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 141.11,
+      "center_norm": [
+        0.25078,
+        0.49583
+      ]
+    },
+    {
+      "elapsed_s": 135.375,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.957143,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 138.294,
+      "center_norm": [
+        0.71172,
+        0.45729
+      ]
+    },
+    {
+      "elapsed_s": 135.516,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.973965,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 138.887,
+      "center_norm": [
+        0.28828,
+        0.475
+      ]
+    },
+    {
+      "elapsed_s": 135.743,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.981883,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 143.656,
+      "center_norm": [
+        0.71484,
+        0.45833
+      ]
+    },
+    {
+      "elapsed_s": 135.897,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.98681,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 151.754,
+      "center_norm": [
+        0.28047,
+        0.46979
+      ]
+    },
+    {
+      "elapsed_s": 136.137,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.873861,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 157.23,
+      "center_norm": [
+        0.68203,
+        0.44375
+      ]
+    },
+    {
+      "elapsed_s": 136.288,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.991569,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 149.772,
+      "center_norm": [
+        0.29453,
+        0.46042
+      ]
+    },
+    {
+      "elapsed_s": 136.512,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.869032,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 142.133,
+      "center_norm": [
+        0.68672,
+        0.45312
+      ]
+    },
+    {
+      "elapsed_s": 136.653,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.566394,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 138.724,
+      "center_norm": [
+        0.28516,
+        0.47083
+      ]
+    },
+    {
+      "elapsed_s": 136.88,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.574411,
+      "mapped_key": "D",
+      "accepted": true,
+      "inference_ms": 146.361,
+      "center_norm": [
+        0.6875,
+        0.47813
+      ]
+    },
+    {
+      "elapsed_s": 137.035,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.693161,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 153.082,
+      "center_norm": [
+        0.28047,
+        0.50313
+      ]
+    },
+    {
+      "elapsed_s": 137.27,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.337126,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 155.908,
+      "center_norm": [
+        0.69375,
+        0.48646
+      ]
+    },
+    {
+      "elapsed_s": 137.425,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.566432,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 152.848,
+      "center_norm": [
+        0.30469,
+        0.49479
+      ]
+    },
+    {
+      "elapsed_s": 137.65,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.241167,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 141.655,
+      "center_norm": [
+        0.67656,
+        0.48854
+      ]
+    },
+    {
+      "elapsed_s": 137.809,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.496548,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 157.109,
+      "center_norm": [
+        0.31953,
+        0.49896
+      ]
+    },
+    {
+      "elapsed_s": 138.031,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.316963,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 142.533,
+      "center_norm": [
+        0.65859,
+        0.4875
+      ]
+    },
+    {
+      "elapsed_s": 138.173,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.435901,
+      "mapped_key": "ENTER",
+      "accepted": false,
+      "inference_ms": 140.879,
+      "center_norm": [
+        0.34297,
+        0.51458
+      ]
+    },
+    {
+      "elapsed_s": 138.383,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.413156,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 130.89,
+      "center_norm": [
+        0.66328,
+        0.48438
+      ]
+    },
+    {
+      "elapsed_s": 138.518,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.597782,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 133.173,
+      "center_norm": [
+        0.33672,
+        0.48854
+      ]
+    },
+    {
+      "elapsed_s": 138.746,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.41937,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 150.878,
+      "center_norm": [
+        0.66563,
+        0.48438
+      ]
+    },
+    {
+      "elapsed_s": 138.897,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.694099,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 149.871,
+      "center_norm": [
+        0.34141,
+        0.48958
+      ]
+    },
+    {
+      "elapsed_s": 139.141,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.290003,
+      "mapped_key": "W",
+      "accepted": false,
+      "inference_ms": 165.765,
+      "center_norm": [
+        0.66563,
+        0.48333
+      ]
+    },
+    {
+      "elapsed_s": 139.304,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.602651,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 160.905,
+      "center_norm": [
+        0.34375,
+        0.49062
+      ]
+    },
+    {
+      "elapsed_s": 139.535,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.438139,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 156.932,
+      "center_norm": [
+        0.66484,
+        0.48333
+      ]
+    },
+    {
+      "elapsed_s": 139.702,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.514691,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 165.268,
+      "center_norm": [
+        0.34375,
+        0.48958
+      ]
+    },
+    {
+      "elapsed_s": 139.936,
+      "hand": "left",
+      "class": "right_two_fingers",
+      "confidence": 0.224323,
+      "mapped_key": "X",
+      "accepted": false,
+      "inference_ms": 156.578,
+      "center_norm": [
+        0.6625,
+        0.48333
+      ]
+    },
+    {
+      "elapsed_s": 140.103,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.794507,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 164.251,
+      "center_norm": [
+        0.34219,
+        0.49167
+      ]
+    },
+    {
+      "elapsed_s": 140.379,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.25996,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 184.427,
+      "center_norm": [
+        0.66406,
+        0.48125
+      ]
+    },
+    {
+      "elapsed_s": 140.557,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.645523,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 175.865,
+      "center_norm": [
+        0.34531,
+        0.48958
+      ]
+    },
+    {
+      "elapsed_s": 140.801,
+      "hand": "left",
+      "class": "right_one_finger",
+      "confidence": 0.244423,
+      "mapped_key": "ENTER",
+      "accepted": false,
+      "inference_ms": 153.069,
+      "center_norm": [
+        0.66172,
+        0.48021
+      ]
+    },
+    {
+      "elapsed_s": 140.947,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.747374,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 143.813,
+      "center_norm": [
+        0.34531,
+        0.48646
+      ]
+    },
+    {
+      "elapsed_s": 141.174,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.245215,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 149.079,
+      "center_norm": [
+        0.66328,
+        0.48021
+      ]
+    },
+    {
+      "elapsed_s": 141.334,
+      "hand": "right",
+      "class": "right_one_finger",
+      "confidence": 0.643923,
+      "mapped_key": "ENTER",
+      "accepted": true,
+      "inference_ms": 158.108,
+      "center_norm": [
+        0.34766,
+        0.48542
+      ]
+    },
+    {
+      "elapsed_s": 141.538,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.836883,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 128.59,
+      "center_norm": [
+        0.66484,
+        0.45104
+      ]
+    },
+    {
+      "elapsed_s": 141.671,
+      "hand": "right",
+      "class": "right_two_fingers",
+      "confidence": 0.69154,
+      "mapped_key": "X",
+      "accepted": true,
+      "inference_ms": 131.543,
+      "center_norm": [
+        0.29922,
+        0.46875
+      ]
+    },
+    {
+      "elapsed_s": 142.1,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.33266,
+      "mapped_key": "B",
+      "accepted": false,
+      "inference_ms": 128.876,
+      "center_norm": [
+        0.55156,
+        0.43021
+      ]
+    },
+    {
+      "elapsed_s": 142.564,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.608231,
+      "mapped_key": "W",
+      "accepted": true,
+      "inference_ms": 155.517,
+      "center_norm": [
+        0.52578,
+        0.06875
+      ]
+    },
+    {
+      "elapsed_s": 142.838,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.797202,
+      "mapped_key": "W",
+      "accepted": true,
+      "inference_ms": 149.905,
+      "center_norm": [
+        0.52812,
+        0.05833
+      ]
+    },
+    {
+      "elapsed_s": 143.206,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.337516,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 153.515,
+      "center_norm": [
+        0.44688,
+        0.35938
+      ]
+    },
+    {
+      "elapsed_s": 143.451,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.332509,
+      "mapped_key": "F",
+      "accepted": false,
+      "inference_ms": 155.725,
+      "center_norm": [
+        0.41016,
+        0.34063
+      ]
+    },
+    {
+      "elapsed_s": 143.723,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.986522,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 146.658,
+      "center_norm": [
+        0.31484,
+        0.36562
+      ]
+    },
+    {
+      "elapsed_s": 144.001,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.908072,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 149.713,
+      "center_norm": [
+        0.2875,
+        0.38438
+      ]
+    },
+    {
+      "elapsed_s": 144.146,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.956308,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 142.387,
+      "center_norm": [
+        0.67344,
+        0.35625
+      ]
+    },
+    {
+      "elapsed_s": 144.365,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.968782,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 140.663,
+      "center_norm": [
+        0.28281,
+        0.38542
+      ]
+    },
+    {
+      "elapsed_s": 144.516,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.917712,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 148.103,
+      "center_norm": [
+        0.66328,
+        0.35833
+      ]
+    },
+    {
+      "elapsed_s": 144.749,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.982793,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 155.111,
+      "center_norm": [
+        0.28594,
+        0.38229
+      ]
+    },
+    {
+      "elapsed_s": 144.895,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.922931,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 143.794,
+      "center_norm": [
+        0.66797,
+        0.35208
+      ]
+    },
+    {
+      "elapsed_s": 145.127,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.975398,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 150.291,
+      "center_norm": [
+        0.28828,
+        0.37917
+      ]
+    },
+    {
+      "elapsed_s": 145.268,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.772462,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 139.184,
+      "center_norm": [
+        0.66797,
+        0.35104
+      ]
+    },
+    {
+      "elapsed_s": 145.498,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.990232,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 150.428,
+      "center_norm": [
+        0.24922,
+        0.41979
+      ]
+    },
+    {
+      "elapsed_s": 145.652,
+      "hand": "left",
+      "class": "left_one_finger",
+      "confidence": 0.321104,
+      "mapped_key": "W",
+      "accepted": false,
+      "inference_ms": 152.332,
+      "center_norm": [
+        0.68125,
+        0.39062
+      ]
+    },
+    {
+      "elapsed_s": 145.88,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.558509,
+      "mapped_key": "B",
+      "accepted": true,
+      "inference_ms": 146.442,
+      "center_norm": [
+        0.28672,
+        0.43021
+      ]
+    },
+    {
+      "elapsed_s": 146.02,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.207825,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 137.879,
+      "center_norm": [
+        0.68828,
+        0.43854
+      ]
+    },
+    {
+      "elapsed_s": 146.244,
+      "hand": "right",
+      "class": "left_fist",
+      "confidence": 0.56487,
+      "mapped_key": "S",
+      "accepted": true,
+      "inference_ms": 145.544,
+      "center_norm": [
+        0.28047,
+        0.39583
+      ]
+    },
+    {
+      "elapsed_s": 146.396,
+      "hand": "left",
+      "class": "left_open_palm",
+      "confidence": 0.314417,
+      "mapped_key": "SPACE",
+      "accepted": false,
+      "inference_ms": 150.251,
+      "center_norm": [
+        0.69219,
+        0.36979
+      ]
+    },
+    {
+      "elapsed_s": 146.618,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.949528,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 142.738,
+      "center_norm": [
+        0.25234,
+        0.39167
+      ]
+    },
+    {
+      "elapsed_s": 146.783,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.997906,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 162.305,
+      "center_norm": [
+        0.72813,
+        0.39271
+      ]
+    },
+    {
+      "elapsed_s": 147.009,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.74449,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 150.469,
+      "center_norm": [
+        0.25156,
+        0.4
+      ]
+    },
+    {
+      "elapsed_s": 147.158,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.998516,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 147.645,
+      "center_norm": [
+        0.72891,
+        0.39375
+      ]
+    },
+    {
+      "elapsed_s": 147.39,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.960188,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 151.474,
+      "center_norm": [
+        0.2625,
+        0.41146
+      ]
+    },
+    {
+      "elapsed_s": 147.545,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.997768,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 152.804,
+      "center_norm": [
+        0.72109,
+        0.39792
+      ]
+    },
+    {
+      "elapsed_s": 147.778,
+      "hand": "right",
+      "class": "right_open_palm",
+      "confidence": 0.885977,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 156.96,
+      "center_norm": [
+        0.26406,
+        0.41979
+      ]
+    },
+    {
+      "elapsed_s": 147.928,
+      "hand": "left",
+      "class": "right_open_palm",
+      "confidence": 0.998851,
+      "mapped_key": "F",
+      "accepted": true,
+      "inference_ms": 147.426,
+      "center_norm": [
+        0.72344,
+        0.40208
+      ]
+    },
+    {
+      "elapsed_s": 148.159,
+      "hand": "right",
+      "class": "right_fist",
+      "confidence": 0.329264,
+      "mapped_key": "B",
+      "accepted": false,
+      "inference_ms": 152.967,
+      "center_norm": [
+        0.29609,
+        0.50208
+      ]
+    },
+    {
+      "elapsed_s": 148.307,
+      "hand": "left",
+      "class": "left_two_fingers",
+      "confidence": 0.406687,
+      "mapped_key": "D",
+      "accepted": false,
+      "inference_ms": 145.471,
+      "center_norm": [
+        0.69375,
+        0.48646
+      ]
+    }
+  ],
+  "key_events": [
+    {
+      "elapsed_s": 13.571,
+      "action": "down",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 14.641,
+      "action": "up",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 15.37,
+      "action": "down",
+      "key": "ENTER"
+    },
+    {
+      "elapsed_s": 16.498,
+      "action": "down",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 23.781,
+      "action": "up",
+      "key": "ENTER"
+    },
+    {
+      "elapsed_s": 24.25,
+      "action": "up",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 73.403,
+      "action": "down",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 73.643,
+      "action": "up",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 124.644,
+      "action": "down",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 124.645,
+      "action": "down",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 125.409,
+      "action": "up",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 125.794,
+      "action": "up",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 126.53,
+      "action": "down",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 126.91,
+      "action": "up",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 128.393,
+      "action": "down",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 129.353,
+      "action": "up",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 130.472,
+      "action": "down",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 130.473,
+      "action": "down",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 131.21,
+      "action": "up",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 131.813,
+      "action": "up",
+      "key": "Q"
+    },
+    {
+      "elapsed_s": 132.606,
+      "action": "down",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 133.685,
+      "action": "up",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 134.435,
+      "action": "down",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 135.165,
+      "action": "down",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 135.518,
+      "action": "up",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 137.038,
+      "action": "up",
+      "key": "X"
+    },
+    {
+      "elapsed_s": 137.039,
+      "action": "down",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 137.427,
+      "action": "up",
+      "key": "D"
+    },
+    {
+      "elapsed_s": 139.307,
+      "action": "down",
+      "key": "ENTER"
+    },
+    {
+      "elapsed_s": 141.674,
+      "action": "up",
+      "key": "ENTER"
+    },
+    {
+      "elapsed_s": 144.518,
+      "action": "down",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 145.655,
+      "action": "up",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 147.548,
+      "action": "down",
+      "key": "F"
+    },
+    {
+      "elapsed_s": 148.31,
+      "action": "up",
+      "key": "F"
+    }
+  ],
+  "accuracy_evaluation_correction": "The original automatic evaluation failed due to an image transform mismatch. The corrected offline evaluation is included under test_set_evaluation."
+}

@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
+from datetime import datetime, timezone
+import json
 from pathlib import Path
+import time
 
 import torch
 from torch import nn
@@ -20,6 +24,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--cpu-threads", type=int, default=4,
                         help="Limit CPU thread count to avoid oversubscription")
+    parser.add_argument("--metrics-dir", type=Path, default=Path("reports/training_runs"),
+                        help="Directory for per-epoch CSV metrics and run metadata")
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":
@@ -37,6 +43,15 @@ def main() -> None:
         raise SystemExit("Train/test class folders differ")
     train_dl = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=0)
     test_dl = DataLoader(test_ds, batch_size=args.batch_size, shuffle=False, num_workers=0)
+    run_started_at = datetime.now(timezone.utc)
+    run_clock = time.perf_counter()
+    args.metrics_dir.mkdir(parents=True, exist_ok=True)
+    run_id = f"{run_started_at.strftime('%Y%m%dT%H%M%S%fZ')}_{args.output.stem}"
+    metrics_path = args.metrics_dir / f"{run_id}_epochs.csv"
+    metadata_path = args.metrics_dir / f"{run_id}_run.json"
+    with metrics_path.open("w", newline="", encoding="utf-8") as metrics_file:
+        csv.DictWriter(metrics_file, fieldnames=["epoch", "epochs", "train_loss",
+            "train_accuracy", "test_accuracy", "epoch_seconds"]).writeheader()
     print(f"Training on {device}: {len(train_ds)} training images, "
           f"{len(test_ds)} test images, {len(train_ds.classes)} classes, "
           f"{args.epochs} epochs.", flush=True)
@@ -64,6 +79,7 @@ def main() -> None:
     loss_fn = nn.CrossEntropyLoss()
     progress_interval = max(1, (len(train_dl) + 9) // 10)
     for epoch in range(args.epochs):
+        epoch_started = time.perf_counter()
         model.train()
         total_loss = correct = seen = 0
         print(f"Starting epoch {epoch + 1}/{args.epochs}", flush=True)
@@ -91,11 +107,36 @@ def main() -> None:
                 logits = model(images.to(device))
                 test_correct += (logits.argmax(1).cpu() == labels).sum().item()
                 test_seen += labels.size(0)
-        print(f"Epoch {epoch + 1}/{args.epochs}: loss={total_loss/seen:.4f}, "
-              f"train_acc={correct/seen:.3f}, test_acc={test_correct/test_seen:.3f}", flush=True)
+        train_loss = total_loss / seen
+        train_accuracy = correct / seen
+        test_accuracy = test_correct / test_seen
+        epoch_seconds = time.perf_counter() - epoch_started
+        with metrics_path.open("a", newline="", encoding="utf-8") as metrics_file:
+            writer = csv.DictWriter(metrics_file, fieldnames=["epoch", "epochs", "train_loss",
+                "train_accuracy", "test_accuracy", "epoch_seconds"])
+            writer.writerow({"epoch": epoch + 1, "epochs": args.epochs,
+                "train_loss": train_loss, "train_accuracy": train_accuracy,
+                "test_accuracy": test_accuracy, "epoch_seconds": epoch_seconds})
+            metrics_file.flush()
+        print(f"Epoch {epoch + 1}/{args.epochs}: loss={train_loss:.4f}, "
+              f"train_acc={train_accuracy:.3f}, test_acc={test_accuracy:.3f}, "
+              f"time={epoch_seconds:.1f}s", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"state_dict": model.cpu().state_dict(), "classes": train_ds.classes}, args.output)
+    ended_at = datetime.now(timezone.utc)
+    metadata = {"run_id": run_id, "started_utc": run_started_at.isoformat(),
+        "ended_utc": ended_at.isoformat(), "duration_s": time.perf_counter() - run_clock,
+        "epochs_requested": args.epochs, "epochs_completed": args.epochs,
+        "data_dir": str(args.data), "checkpoint": str(args.output),
+        "checkpoint_modified_utc": datetime.fromtimestamp(args.output.stat().st_mtime,
+            timezone.utc).isoformat(), "device": str(device), "batch_size": args.batch_size,
+        "training_images": len(train_ds), "test_images": len(test_ds),
+        "classes": train_ds.classes, "augmentation": "Resize, ColorJitter; no flips",
+        "epoch_metrics_csv": str(metrics_path)}
+    metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(f"Saved {args.output.resolve()}")
+    print(f"Per-epoch metrics: {metrics_path.resolve()}")
+    print(f"Run metadata: {metadata_path.resolve()}")
 
 
 if __name__ == "__main__":

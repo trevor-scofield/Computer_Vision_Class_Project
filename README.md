@@ -82,6 +82,10 @@ Train the gesture classifier:
 python main_gesture.py train --data Data\combined_hand_training --output models\hand_controller_mediapipe.pth --epochs 25
 ```
 
+Each training run also writes per-epoch loss, train/test accuracy, and timing
+to a CSV under `reports/training_runs/`, plus a JSON file with the run settings
+and dataset details. Use those logs to compare epochs or separate training runs.
+
 The classifier learns from cropped images. Landmark coordinates and estimated
 handedness are stored as metadata for analysis and future position-based
 controls; they are not currently classifier inputs.
@@ -103,6 +107,25 @@ python main_gesture.py play --model models\hand_controller_mediapipe.pth --confi
 
 Use `--preview-only` to view detections without sending keys. In the preview,
 `C` cycles cameras, `0`–`9` selects a camera index, and `Escape` exits.
+
+When the controller closes, it writes a JSON session report to
+`reports/controller_sessions/`. It includes session duration and FPS, hand
+detection, classifier, and full frame-loop latency summaries (mean, median,
+95th percentile, minimum, and maximum), prediction confidence and positions,
+plus keyboard press/release events. The report also evaluates the classifier
+against `Data/combined_hand_training/test` and records overall accuracy,
+per-gesture precision/recall/F1, and a confusion matrix. If that held-out test
+folder is missing or its class folders do not match the model, the report
+records why accuracy could not be calculated.
+
+This accuracy is measured offline on labeled hand crops. Live camera
+predictions have no ground-truth labels, so their confidence is recorded but
+should not be interpreted as accuracy. To use a different labeled test set or
+report directory:
+
+```powershell
+python main_gesture.py play --model models\hand_controller_mediapipe.pth --eval-data Data\combined_hand_training\test --report-dir reports\controller_sessions
+```
 
 ## Default controls
 
